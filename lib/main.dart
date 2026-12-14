@@ -1,35 +1,29 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:the_dead_masked_company.resistance/pages/home-page.dart';
 import 'package:flutter/services.dart';
-import 'package:the_dead_masked_company.resistance/tools/i18n.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() {
+import 'services/storage.dart';
+import 'ui/home_screen.dart';
+import 'ui/theme.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIOverlays([]);
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]).then((_) {
-    runApp(MyHome());
-  });
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  final storage = await Storage.open();
+  runApp(InfiltresApp(storage: storage));
 }
 
-class MyHome extends StatelessWidget {
+class InfiltresApp extends StatelessWidget {
+  const InfiltresApp({super.key, required this.storage});
+
+  final Storage storage;
 
   @override
   Widget build(BuildContext context) {
-    ImageCache().clear();
     return MaterialApp(
-      title: 'Resistance',
-      theme: ThemeData(fontFamily: 'Raleway'),
-      localizationsDelegates: [
-        const I18nDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: I18nDelegate.supportedLocals,
-      home: new HomePage(),
+      title: 'Infiltrés',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: HomeScreen(storage: storage),
     );
   }
 }
