@@ -57,68 +57,94 @@ class _SetupScreenState extends State<SetupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     final spies = infiltratorCount(_count);
-    return Backdrop(
-      title: 'NOUVELLE PARTIE',
+    return Wall(
+      title: 'RECRUTEMENT',
       onHome: () => Navigator.of(context).pop(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Combien de joueurs ?', style: text.titleLarge),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          const SizedBox(height: 8),
+          Text('COMBIEN DE\nCITOYENS ?', style: anton(44, height: 1)),
+          const SizedBox(height: 16),
+          Row(
             children: [
-              for (var n = minPlayers; n <= maxPlayers; n++)
-                ChoiceChip(
-                  label: SizedBox(
-                    width: 28,
-                    child: Text('$n', textAlign: TextAlign.center),
+              for (var n = minPlayers; n <= maxPlayers; n++) ...[
+                if (n > minPlayers) const SizedBox(width: 6),
+                Expanded(
+                  child: _CountBox(
+                    n: n,
+                    selected: n == _count,
+                    onTap: () => setState(() => _count = n),
                   ),
-                  selected: n == _count,
-                  onSelected: (_) => setState(() => _count = n),
                 ),
+              ],
             ],
           ),
-          const SizedBox(height: 16),
-          Panel(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-                const RoleBadge(role: Role.agent, size: 34),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    '${_count - spies} agents',
-                    style: const TextStyle(
-                      color: Palette.agent,
-                      fontWeight: FontWeight.w700,
-                    ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Panel(
+                  border: Palette.network,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  child: Row(
+                    children: [
+                      const RoleIcon(role: Role.agent, size: 20),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '${_count - spies} RÉSISTANTS',
+                            style: label(color: Palette.network, spacing: 1),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Expanded(
-                  child: Text(
-                    '$spies infiltrés',
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                      color: Palette.infiltrator,
-                      fontWeight: FontWeight.w700,
-                    ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Container(
+                  color: Palette.party,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      const RoleIcon(
+                        role: Role.infiltrator,
+                        size: 20,
+                        color: Palette.ink,
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '$spies INFILTRÉS',
+                            style: label(color: Palette.ink, spacing: 1),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                const RoleBadge(role: Role.infiltrator, size: 34),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(height: 24),
-          Text('Prénoms', style: text.titleLarge),
+          const SizedBox(height: 28),
+          Text('LES PRÉNOMS', style: anton(28, spacing: 1)),
           const SizedBox(height: 4),
           Text(
             'Dans l\'ordre où vous êtes assis : le rôle de meneur tourne dans cet ordre.',
-            style: text.bodyMedium?.copyWith(color: Palette.muted),
+            style: body(size: 13, color: Palette.muted),
           ),
           const SizedBox(height: 12),
           for (var i = 0; i < _count; i++)
@@ -131,42 +157,94 @@ class _SetupScreenState extends State<SetupScreen> {
                     ? TextInputAction.next
                     : TextInputAction.done,
                 maxLength: 16,
+                style: anton(22, spacing: 1),
                 decoration: InputDecoration(
                   counterText: '',
                   hintText: 'Joueur ${i + 1}',
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Text(
-                      '${i + 1}',
-                      style: const TextStyle(color: Palette.muted),
+                  hintStyle: anton(22, color: Palette.line, spacing: 1),
+                  prefixIcon: SizedBox(
+                    width: 48,
+                    child: Center(
+                      child: Text(
+                        (i + 1).toString().padLeft(2, '0'),
+                        style: label(color: Palette.muted, spacing: 1),
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Panel(
-            padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _narration,
-              onChanged: (on) => setState(() => _narration = on),
-              title: const Text('Narration de la nuit'),
-              subtitle: const Text(
-                'Les infiltrés se reconnaissent les yeux ouverts pendant que le téléphone '
-                'parle, au lieu de voir leurs complices à l\'écran.',
-                style: TextStyle(color: Palette.muted),
-              ),
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'NARRATION DE LA NUIT',
+                        style: label(color: Palette.paper, spacing: 2),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Les infiltrés se reconnaissent les yeux ouverts pendant que '
+                        'le téléphone parle, au lieu de voir leurs complices à l\'écran.',
+                        style: body(size: 13, color: Palette.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: _narration,
+                  onChanged: (on) => setState(() => _narration = on),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: _start,
-            icon: const Icon(Icons.shuffle_rounded),
-            label: const Text('DISTRIBUER LES RÔLES'),
-          ),
+          const SizedBox(height: 28),
+          PosterButton(label: 'DISTRIBUER LES RÔLES', onPressed: _start),
         ],
       ),
     );
   }
+}
+
+class _CountBox extends StatelessWidget {
+  const _CountBox({
+    required this.n,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final int n;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: '$n joueurs',
+    child: GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        height: 52,
+        decoration: BoxDecoration(
+          color: selected ? Palette.paper : Colors.transparent,
+          border: Border.all(
+            color: selected ? Palette.paper : Palette.line,
+            width: 2,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          '$n',
+          style: anton(24, color: selected ? Palette.ink : Palette.soft),
+        ),
+      ),
+    ),
+  );
 }

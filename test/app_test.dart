@@ -37,15 +37,15 @@ void main() {
     final storage = await pumpApp(tester);
     expect(find.text('INFILTRÉS'), findsOneWidget);
 
-    await tapText(tester, 'NOUVELLE PARTIE');
-    expect(find.text('3 agents'), findsOneWidget);
+    await tapText(tester, 'REJOINDRE LE RÉSEAU');
+    expect(find.text('3 RÉSISTANTS'), findsOneWidget);
     await tapText(tester, 'DISTRIBUER LES RÔLES');
 
     for (var i = 1; i <= 5; i++) {
-      expect(find.text('Joueur $i'), findsOneWidget);
+      expect(find.text('JOUEUR $i'), findsOneWidget);
       await tapText(tester, 'JE SUIS JOUEUR $i', settle: false);
       expect(
-        find.textContaining(RegExp('AGENT DU RÉSEAU|INFILTRÉ')),
+        find.textContaining(RegExp(r'^(RÉSISTANT|INFILTRÉ)$')),
         findsOneWidget,
       );
       await tapText(tester, 'CACHER ET PASSER', settle: false);

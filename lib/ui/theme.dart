@@ -1,84 +1,151 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../game/engine.dart';
-
+/// Direction « Affiches placardées »: a concrete wall, Party posters in
+/// red, black and cream, and the Network's answers sprayed in khaki stencil.
 abstract final class Palette {
-  static const night = Color(0xFF0E1117);
-  static const surface = Color(0xFF171C26);
-  static const surfaceHigh = Color(0xFF212838);
-  static const line = Color(0xFF2E3647);
-  static const text = Color(0xFFE8ECF2);
-  static const muted = Color(0xFF8C95A8);
-  static const agent = Color(0xFF36C9A7);
-  static const infiltrator = Color(0xFFF0435A);
-  static const signal = Color(0xFFF2B84B);
+  static const wall = Color(0xFF1A1A17);
+  static const paper = Color(0xFFEDE4CF);
+  static const ink = Color(0xFF141414);
+  static const text = paper;
+  static const soft = Color(0xFFC2B9A3);
+  static const muted = Color(0xFF9C947F);
+  static const dim = Color(0xFF6E6857);
+  static const line = Color(0xFF4A4A40);
+  static const paperMuted = Color(0xFF5A5546);
 
-  static Color of(Role role) => role == Role.agent ? agent : infiltrator;
+  /// The Party: infiltrators. Solid red blocks and an eye.
+  static const party = Color(0xFFE8291E);
+
+  /// Red text on the dark wall, readable at small sizes.
+  static const partyText = Color(0xFFFF6B5E);
+
+  /// The Network: resistants. Khaki outline and an antenna.
+  static const network = Color(0xFF9FC27F);
+
+  /// Danger tape, leader and rejections.
+  static const danger = Color(0xFFE2B53C);
 }
+
+abstract final class Fonts {
+  static const anton = 'Anton';
+  static const stencil = 'SairaStencil';
+  static const archivo = 'Archivo';
+}
+
+/// Propaganda headline: Anton capitals.
+TextStyle anton(
+  double size, {
+  Color color = Palette.text,
+  double spacing = 0,
+  double? height,
+}) => TextStyle(
+  fontFamily: Fonts.anton,
+  fontSize: size,
+  color: color,
+  letterSpacing: spacing,
+  height: height,
+);
+
+/// The resistance's spray-painted stencil.
+TextStyle stencil(
+  double size, {
+  Color color = Palette.network,
+  double spacing = 1,
+  double? height,
+}) => TextStyle(
+  fontFamily: Fonts.stencil,
+  fontSize: size,
+  color: color,
+  letterSpacing: spacing,
+  height: height,
+);
+
+/// Small spaced-out capitals, as on official notices.
+TextStyle label({
+  Color color = Palette.muted,
+  double size = 12,
+  double spacing = 3,
+}) => TextStyle(
+  fontFamily: Fonts.archivo,
+  fontSize: size,
+  fontWeight: FontWeight.w800,
+  letterSpacing: spacing,
+  color: color,
+);
+
+/// Running text.
+TextStyle body({
+  Color color = Palette.soft,
+  double size = 15,
+  FontWeight weight = FontWeight.w600,
+}) => TextStyle(
+  fontFamily: Fonts.archivo,
+  fontSize: size,
+  fontWeight: weight,
+  height: 1.45,
+  color: color,
+);
 
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(
-    seedColor: Palette.signal,
+    seedColor: Palette.network,
     brightness: Brightness.dark,
-    surface: Palette.surface,
-    primary: Palette.signal,
-    onPrimary: Palette.night,
-    secondary: Palette.agent,
-    error: Palette.infiltrator,
+    surface: Palette.wall,
+    primary: Palette.paper,
+    onPrimary: Palette.ink,
+    secondary: Palette.network,
+    error: Palette.party,
   );
   final base = ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
     brightness: Brightness.dark,
-  );
-  final text = base.textTheme.apply(
-    bodyColor: Palette.text,
-    displayColor: Palette.text,
+    fontFamily: Fonts.archivo,
   );
   return base.copyWith(
-    scaffoldBackgroundColor: Palette.night,
-    textTheme: text.copyWith(
-      displaySmall: text.displaySmall?.copyWith(
-        fontWeight: FontWeight.w800,
-        letterSpacing: 4,
-      ),
-      headlineMedium: text.headlineMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-      labelLarge: text.labelLarge?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
-      ),
+    scaffoldBackgroundColor: Palette.wall,
+    textTheme: base.textTheme.apply(
+      bodyColor: Palette.text,
+      displayColor: Palette.text,
+      fontFamily: Fonts.archivo,
     ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1,
-        ),
-      ),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: Palette.network,
+      selectionColor: Color(0x559FC27F),
+      selectionHandleColor: Palette.network,
     ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(56),
-        foregroundColor: Palette.text,
-        side: const BorderSide(color: Palette.line, width: 1.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       filled: true,
-      fillColor: Palette.surfaceHigh,
+      fillColor: Palette.ink,
+      hintStyle: TextStyle(color: Palette.dim, fontWeight: FontWeight.w600),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: Palette.line, width: 2),
       ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: Palette.line, width: 2),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: Palette.paper, width: 2),
+      ),
+      contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Palette.ink : Palette.muted,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Palette.network : Palette.ink,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Palette.line),
+    ),
+    expansionTileTheme: const ExpansionTileThemeData(
+      iconColor: Palette.soft,
+      collapsedIconColor: Palette.soft,
+      shape: Border(),
+      collapsedShape: Border(),
     ),
   );
 }

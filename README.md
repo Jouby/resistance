@@ -1,8 +1,9 @@
 # Infiltrés
 
 Un jeu d'ambiance à rôles cachés pour 5 à 10 joueurs, sur **un seul téléphone**
-qu'on se passe autour de la table. Les agents du Réseau doivent réussir trois
-opérations ; les infiltrés, cachés parmi eux, doivent en saboter trois.
+qu'on se passe autour de la table. Les résistants du Réseau doivent réussir trois
+opérations contre le Parti ; les infiltrés, cachés parmi eux, doivent en saboter
+trois.
 
 C'est la refonte complète de l'ancienne app Flutter de ce dépôt : même principe,
 nouveau code, nouvel univers et nouveaux visuels. Les règles et ce qui a changé
@@ -42,6 +43,9 @@ lib/
   ui/        écrans, thème et visuels dessinés en code
 test/        tests du moteur et de l'interface
 ```
+
+Les polices Anton, Saira Stencil One et Archivo viennent de Google Fonts et sont
+sous licence SIL Open Font License 1.1.
 
 L'icône se régénère avec `dart run flutter_launcher_icons` à partir de
 `assets/icon/icon.png`.

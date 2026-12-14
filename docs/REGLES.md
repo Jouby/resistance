@@ -5,13 +5,13 @@ Ce document reprend les règles implémentées dans l'ancienne application Flutt
 l'historique git) et décrit ce que fait la nouvelle version.
 
 Le jeu garde les mêmes mécaniques, mais avec un univers, un nom, des textes et
-des visuels originaux : un **Réseau** clandestin mène des opérations, et des
-**Infiltrés** cachés dans ses rangs tentent de les saboter.
+des visuels originaux : le **Réseau** clandestin mène des opérations contre le
+**Parti**, et des **Infiltrés** au service du Parti tentent de les saboter.
 
 | Ancienne app      | Nouvelle app          |
 | ----------------- | --------------------- |
-| Résistant         | Agent du Réseau       |
-| Espion / terroriste | Infiltré            |
+| Résistant         | Résistant (le Réseau) |
+| Espion / terroriste | Infiltré (le Parti) |
 | Mission           | Opération             |
 | Carte « Échec »   | Carte « Sabotage »    |
 
@@ -52,7 +52,7 @@ des visuels originaux : un **Réseau** clandestin mène des opérations, et des
 
 | Joueurs | 5 | 6 | 7 | 8 | 9 | 10 |
 | ------- | - | - | - | - | - | -- |
-| Agents du Réseau | 3 | 4 | 4 | 5 | 6 | 6 |
+| Résistants | 3 | 4 | 4 | 5 | 6 | 6 |
 | Infiltrés | 2 | 2 | 3 | 3 | 3 | 4 |
 
 ### Taille des équipes par opération
@@ -84,7 +84,7 @@ Partout ailleurs, un seul sabotage suffit.
    3. Équipe rejetée : le rôle de meneur passe au joueur suivant. Au **5ᵉ rejet**
       d'affilée sur la même opération, les Infiltrés gagnent.
    4. Équipe acceptée : chaque membre reçoit le téléphone et joue en secret
-      « Réussite » ou « Sabotage » (les Agents ne peuvent que réussir).
+      « Réussite » ou « Sabotage » (les résistants ne peuvent que réussir).
    5. Les cartes sont mélangées puis retournées une à une.
 5. **Victoire** : 3 opérations réussies → le Réseau gagne ; 3 opérations
    sabotées ou 5 rejets → les Infiltrés gagnent. Tous les rôles sont alors
@@ -103,5 +103,10 @@ Partout ailleurs, un seul sabotage suffit.
   secret (rôle ou carte) laissé ouvert.
 - Narration avec `flutter_tts` (voix fr-FR), le texte reste affiché à l'écran
   si le téléphone n'a pas de voix.
-- Visuels dessinés en code (emblème, badges de rôle) et icône d'app générée :
+- Direction artistique « Affiches placardées » (spec :
+  `design/direction-E-affiches-placardees.md` du projet) : mur de béton,
+  affiches du Parti en rouge, noir et crème, réponses du Réseau au pochoir
+  vert kaki. Polices Anton, Saira Stencil One et Archivo (Google Fonts, licence
+  SIL OFL 1.1) embarquées dans `assets/fonts/`.
+- Affiches, icônes de camp (œil, antenne) et icône d'app dessinées en code :
   aucune image de l'ancienne app ni du jeu de société d'origine.

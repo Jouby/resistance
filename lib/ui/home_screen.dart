@@ -39,52 +39,65 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     final saved = _saved;
-    return Backdrop(
+    return Wall(
+      tape: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('SECTEUR 7 · MUR EST', style: label(size: 11, spacing: 2)),
+              Text('AN 0041', style: label(size: 11, spacing: 2)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 6),
+            child: PartyPoster(height: 320, tagged: true),
+          ),
+          const SizedBox(height: 26),
+          Semantics(
+            header: true,
+            child: Text('INFILTRÉS', style: anton(64, spacing: 1, height: 1)),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Le Réseau tente cinq opérations contre le Parti. '
+            'Certains d\'entre vous le servent en secret.',
+            style: body(size: 14, weight: FontWeight.w400),
+          ),
+          const Spacer(),
           const SizedBox(height: 24),
-          const Center(child: Emblem(size: 150)),
-          const SizedBox(height: 28),
-          Text(
-            'INFILTRÉS',
-            textAlign: TextAlign.center,
-            style: text.displaySmall,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Le Réseau prépare cinq opérations.\nCertains d\'entre vous travaillent pour l\'ennemi.',
-            textAlign: TextAlign.center,
-            style: text.bodyLarge?.copyWith(color: Palette.muted, height: 1.5),
-          ),
-          const SizedBox(height: 48),
           if (saved != null) ...[
-            FilledButton.icon(
+            PosterButton(
+              label: 'REPRENDRE · OPÉRATION ${saved.mission + 1}',
               onPressed: () =>
                   _open(GameScreen(storage: widget.storage, initial: saved)),
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text('REPRENDRE · OPÉRATION ${saved.mission + 1}'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
           ],
-          (saved == null ? FilledButton.icon : OutlinedButton.icon)(
-            onPressed: () => _open(SetupScreen(storage: widget.storage)),
-            icon: const Icon(Icons.group_add_outlined),
-            label: const Text('NOUVELLE PARTIE'),
+          if (saved == null)
+            PosterButton(
+              label: 'REJOINDRE LE RÉSEAU',
+              onPressed: () => _open(SetupScreen(storage: widget.storage)),
+            )
+          else
+            StencilButton(
+              label: 'NOUVELLE PARTIE',
+              onPressed: () => _open(SetupScreen(storage: widget.storage)),
+            ),
+          const SizedBox(height: 10),
+          StencilButton(
+            label: 'CONSIGNES DU RÉSEAU',
+            onPressed: () => _open(const RulesScreen()),
           ),
           const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () => _open(const RulesScreen()),
-            icon: const Icon(Icons.menu_book_outlined),
-            label: const Text('RÈGLES'),
-          ),
-          const SizedBox(height: 24),
           Text(
-            '5 à 10 joueurs · un seul téléphone',
-            textAlign: TextAlign.center,
-            style: text.bodySmall?.copyWith(color: Palette.muted),
+            '5 À 10 JOUEURS — UN SEUL TÉLÉPHONE',
+            style: label(size: 11, spacing: 1),
           ),
         ],
       ),
